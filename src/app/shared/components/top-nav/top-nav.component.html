@@ -1,0 +1,55 @@
+<nav class="fixed-top w-100 z-3 bg-white-80 backdrop-blur-md shadow-sm">
+  <div class="container d-flex justify-content-between align-items-center py-3">
+    <a class="fs-5 fw-bold tracking-tighter text-dark text-decoration-none" routerLink="/">Round Pixel</a>
+    
+    <!-- Desktop Navigation Links -->
+    <div class="d-none d-md-flex align-items-center gap-4 fw-medium tracking-tight">
+      <a class="text-secondary text-decoration-none" routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active-nav-link">Technology</a>
+      <a class="text-secondary text-decoration-none" routerLink="/services" routerLinkActive="active-nav-link">Services</a>
+      <a class="text-secondary text-decoration-none" routerLink="/products" routerLinkActive="active-nav-link">Products</a>
+      <a class="text-secondary text-decoration-none" routerLink="/about" routerLinkActive="active-nav-link">About</a>
+      <a class="text-secondary text-decoration-none" href="#">Contact</a>
+    </div>
+    
+    <!-- Desktop Actions -->
+    <div class="d-none d-md-flex align-items-center gap-3">
+      <span class="material-symbols-outlined text-secondary" style="cursor: pointer" data-icon="language">language</span>
+      <button class="bg-primary text-on-primary px-4 py-2 rounded-xl fw-medium border-0">Request Demo</button>
+    </div>
+
+    <!-- Mobile Hamburger Toggle Menu Button -->
+    <button class="btn d-md-none p-0 border-0 text-secondary d-flex align-items-center" (click)="toggleSidenav()" aria-label="Toggle Navigation">
+      <span class="material-symbols-outlined fs-1">menu</span>
+    </button>
+  </div>
+  <div class="bg-light opacity-10 w-100 position-absolute bottom-0" style="height: 1px;"></div>
+</nav>
+
+<!-- Mobile Sidenav Backdrop Overlay -->
+<div class="sidenav-overlay" [class.open]="isSidenavOpen" (click)="closeSidenav()"></div>
+
+<!-- Mobile Sidenav Drawer -->
+<div class="sidenav-drawer" [class.open]="isSidenavOpen">
+  <div class="d-flex justify-content-between align-items-center">
+    <span class="fs-5 fw-bold tracking-tighter text-dark">Round Pixel</span>
+    <button class="btn p-0 border-0 text-secondary d-flex align-items-center" (click)="closeSidenav()" aria-label="Close Navigation">
+      <span class="material-symbols-outlined fs-2">close</span>
+    </button>
+  </div>
+
+  <div class="sidenav-links">
+    <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active-nav-link" (click)="closeSidenav()">Technology</a>
+    <a routerLink="/services" routerLinkActive="active-nav-link" (click)="closeSidenav()">Services</a>
+    <a routerLink="/products" routerLinkActive="active-nav-link" (click)="closeSidenav()">Products</a>
+    <a routerLink="/about" routerLinkActive="active-nav-link" (click)="closeSidenav()">About</a>
+    <a href="#" (click)="closeSidenav()">Contact</a>
+  </div>
+
+  <div class="sidenav-actions">
+    <div class="d-flex align-items-center gap-2 text-secondary" style="cursor: pointer;">
+      <span class="material-symbols-outlined" data-icon="language">language</span>
+      <span class="fw-medium text-sm">Select Language</span>
+    </div>
+    <button class="bg-primary text-on-primary w-100 py-3 rounded-xl fw-medium border-0" (click)="closeSidenav()">Request Demo</button>
+  </div>
+</div>

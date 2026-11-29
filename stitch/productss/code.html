@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f9f9f9",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-fixed-dim": "#8ad3d2",
+                    "primary-fixed-dim": "#c8c6c6",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e8e8e8",
+                    "background": "#f9f9f9",
+                    "secondary-container": "#90efef",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#002323",
+                    "on-secondary-container": "#006e6e",
+                    "surface-container": "#eeeeee",
+                    "surface-bright": "#f9f9f9",
+                    "on-surface-variant": "#444748",
+                    "surface-variant": "#e2e2e2",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#76d6d5",
+                    "on-surface": "#1a1c1c",
+                    "secondary-fixed": "#93f2f2",
+                    "on-tertiary-container": "#5fa7a7",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#003a3a",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#006a6a",
+                    "on-primary-container": "#9c9b9b",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#333333",
+                    "on-tertiary-fixed": "#002020",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed": "#1b1c1c",
+                    "inverse-surface": "#2f3131",
+                    "outline-variant": "#c4c7c7",
+                    "tertiary-fixed": "#a6efef",
+                    "on-secondary-fixed": "#002020",
+                    "on-background": "#1a1c1c",
+                    "surface-container-low": "#f3f3f3",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "on-secondary-fixed-variant": "#004f4f",
+                    "inverse-primary": "#c8c6c6",
+                    "primary": "#1e1e1e",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#5f5e5e",
+                    "error": "#ba1a1a",
+                    "outline": "#747878",
+                    "primary-fixed": "#e4e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.25rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-depth-button {
+            background: linear-gradient(45deg, #1e1e1e, #333333);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl shadow-[0px_12px_32px_rgba(26,28,28,0.06)]">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 h-20">
+<div class="text-xl font-bold tracking-tighter text-neutral-900 dark:text-neutral-50">Round Pixel</div>
+<div class="hidden md:flex items-center gap-8 font-sans text-sm tracking-tight font-medium">
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" href="#">Technology</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" href="#">Services</a>
+<a class="text-teal-600 dark:text-teal-400 font-semibold border-b-2 border-teal-500 pb-1 translate-y-[-1px] transition-transform duration-300" href="#">Products</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" href="#">About</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" href="#">Contact</a>
+</div>
+<button class="tonal-depth-button text-on-primary px-6 py-2.5 rounded-lg text-sm font-medium hover:-translate-y-0.5 transition-all shadow-lg">
+                Book Demo
+            </button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex items-center px-8 py-24 overflow-hidden">
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container/30 text-on-secondary-container rounded-full text-xs font-bold tracking-widest uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Core Technology Solutions
+                    </div>
+<h1 class="text-5xl lg:text-7xl font-extrabold tracking-tighter text-on-surface leading-[1.1]">
+                        Next-Gen Travel <br/>
+<span class="text-secondary">Infrastructure</span>.
+                    </h1>
+<p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        High-precision software architecture designed for the world's leading travel enterprises. Scalable, secure, and seamlessly integrated.
+                    </p>
+<div class="flex gap-4">
+<button class="tonal-depth-button text-on-primary px-8 py-4 rounded-lg font-semibold hover:-translate-y-1 transition-all shadow-xl">
+                            Explore Solutions
+                        </button>
+<button class="bg-surface-container-low text-primary px-8 py-4 rounded-lg font-semibold border border-outline-variant/15 hover:bg-surface-container-high transition-all">
+                            Technical Docs
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden shadow-2xl relative border border-outline-variant/15">
+<img class="w-full h-full object-cover mix-blend-overlay opacity-80" data-alt="abstract high-tech network visualization with glowing teal lines and deep blue nodes representing global connectivity and precision data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdAQP80rYB77Y6nvrQ377cUHn8rXrJzFYA541GFPbskmv3ewq4LnrWfN_URW3yWPvb4bt-uocwdHpLjjk41r4ykuH4Da6mvMoVx7MQIjVUDR0BAjf3Prv7D5SOBT-m1CJ1kubk7ATYj2IUyvhnLi5Oj6uRmv980Kp-LDKcET9F51jqod0HUJ6ef4oIrfS0Junll0KkkhW5CsNhTWjbGS_cnQen-W5USslPe_W-RkbzYhxDvJHFmPOqEvIoFopbRUbTMneaF_l5-H0"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/40 to-transparent"></div>
+<!-- Floating Dashboard Element -->
+<div class="absolute bottom-8 -left-8 bg-surface-container-lowest p-6 rounded-xl shadow-2xl border border-outline-variant/15 max-w-xs">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm">speed</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">System Health</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[94%]"></div>
+</div>
+<p class="mt-2 text-xl font-bold text-on-surface">99.99% Uptime</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- B2C Booking Engines -->
+<section class="py-32 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="order-2 lg:order-1 bg-surface-container-lowest p-8 rounded-xl shadow-xl border border-outline-variant/15">
+<div class="bg-surface p-4 rounded-lg mb-6 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-6">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error/20"></div>
+<div class="w-3 h-3 rounded-full bg-secondary/20"></div>
+<div class="w-3 h-3 rounded-full bg-primary/20"></div>
+</div>
+<div class="text-[10px] font-mono text-on-surface-variant">booking-engine.v4.prd</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="h-32 bg-surface-container rounded-lg"></div>
+<div class="h-32 bg-surface-container rounded-lg"></div>
+<div class="col-span-2 h-40 bg-surface-container rounded-lg flex flex-col justify-end p-4">
+<div class="h-2 w-1/3 bg-secondary/40 rounded-full mb-2"></div>
+<div class="h-2 w-1/2 bg-on-surface-variant/20 rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-tighter font-bold">Conversion Rate</p>
+<p class="text-2xl font-bold text-secondary">+18.4%</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant uppercase tracking-tighter font-bold">Avg. Load Time</p>
+<p class="text-2xl font-bold text-on-surface">0.8s</p>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-6">
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">B2C Booking Engines</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                            Ultra-fast, mobile-first search interfaces designed to maximize conversion. Our engines utilize sub-second caching and intuitive UI patterns to guide users from search to checkout in minutes.
+                        </p>
+<ul class="space-y-4 pt-4">
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-medium">Progressive Web App (PWA) ready architecture.</span>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-medium">Multi-currency and localized payment gateway support.</span>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-medium">Dynamic bundling for flight+hotel packages.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- B2B Platforms -->
+<section class="py-32 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="space-y-6">
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">B2B Agent Platforms</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                            Empower your sub-agents and franchise partners with a powerful global distribution terminal. Real-time inventory control and granular markup management at your fingertips.
+                        </p>
+<div class="grid grid-cols-2 gap-6 pt-6">
+<div class="p-6 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-3">group</span>
+<h3 class="font-bold text-on-surface">Agent Hierarchy</h3>
+<p class="text-sm text-on-surface-variant">Manage complex nested agent structures with ease.</p>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-3">payments</span>
+<h3 class="font-bold text-on-surface">Wallet System</h3>
+<p class="text-sm text-on-surface-variant">Integrated virtual wallets and credit line management.</p>
+</div>
+</div>
+</div>
+<div class="bg-primary p-8 rounded-xl shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-on-primary/20 font-bold text-8xl tracking-tighter">B2B</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">admin_panel_settings</span>
+</div>
+<div>
+<h4 class="text-on-primary font-bold">Admin Central</h4>
+<p class="text-on-primary/60 text-xs tracking-widest uppercase">Global Distribution Control</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="w-full h-8 bg-on-primary/5 rounded-md flex items-center px-4 justify-between">
+<div class="w-24 h-2 bg-on-primary/20 rounded-full"></div>
+<div class="w-12 h-2 bg-secondary rounded-full"></div>
+</div>
+<div class="w-full h-8 bg-on-primary/5 rounded-md flex items-center px-4 justify-between">
+<div class="w-32 h-2 bg-on-primary/20 rounded-full"></div>
+<div class="w-12 h-2 bg-secondary rounded-full"></div>
+</div>
+<div class="w-full h-8 bg-on-primary/5 rounded-md flex items-center px-4 justify-between">
+<div class="w-20 h-2 bg-on-primary/20 rounded-full"></div>
+<div class="w-12 h-2 bg-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Corporate & API (Bento Grid) -->
+<section class="py-32 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-extrabold tracking-tight mb-4">Enterprise Capabilities</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Scalable modules built for complex corporate requirements and deep technical integrations.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Corporate Travel -->
+<div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/15 relative overflow-hidden group">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-all"></div>
+<div class="relative z-10 h-full flex flex-col">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">business</span>
+<h3 class="text-2xl font-bold mb-4">Corporate Travel Management</h3>
+<p class="text-on-surface-variant mb-8 max-w-md">Comprehensive policy compliance engines that automatically flag out-of-policy bookings and streamline approval workflows for global teams.</p>
+<div class="mt-auto grid grid-cols-3 gap-4">
+<div class="p-4 bg-surface rounded-lg">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Compliance</p>
+<p class="text-xl font-bold">98%</p>
+</div>
+<div class="p-4 bg-surface rounded-lg">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Savings</p>
+<p class="text-xl font-bold">22%</p>
+</div>
+<div class="p-4 bg-surface rounded-lg">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Audit</p>
+<p class="text-xl font-bold">Real-time</p>
+</div>
+</div>
+</div>
+</div>
+<!-- API Integrations -->
+<div class="bg-primary p-8 rounded-xl border border-outline-variant/15 flex flex-col justify-between">
+<div>
+<div class="flex gap-2 mb-6">
+<div class="px-2 py-1 bg-on-primary/10 text-on-primary/60 text-[10px] font-mono rounded">GDS</div>
+<div class="px-2 py-1 bg-on-primary/10 text-on-primary/60 text-[10px] font-mono rounded">NDC</div>
+<div class="px-2 py-1 bg-on-primary/10 text-on-primary/60 text-[10px] font-mono rounded">LCC</div>
+</div>
+<h3 class="text-2xl font-bold text-on-primary mb-4">API &amp; Unified Connectivity</h3>
+<p class="text-on-primary/60 text-sm">One single API endpoint to rule them all. Access content from Amadeus, Sabre, and 100+ direct LCC connections.</p>
+</div>
+<div class="bg-black/20 p-4 rounded-lg mt-8 font-mono text-[10px] text-secondary-container leading-relaxed">
+<span class="text-on-primary/40">GET</span> /v1/flights/search<br/>
+<span class="text-on-primary/40">AUTH</span> Bearer round_px_...<br/>
+                            {<br/>
+                              "origin": "DXB",<br/>
+                              "dest": "LHR"<br/>
+                            }
+                        </div>
+</div>
+<!-- Backoffice -->
+<div class="md:col-span-3 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/15">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/2">
+<h3 class="text-2xl font-bold mb-4">Advanced Backoffice Systems</h3>
+<p class="text-on-surface-variant leading-relaxed">Automate the heavy lifting. Our backoffice handles auto-ticketing, complex BSP reconciliation, and real-time financial reporting with zero manual intervention.</p>
+<div class="flex gap-6 mt-8">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-secondary rounded-full"></div>
+<span class="text-sm font-medium">Auto-Ticketing</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-secondary rounded-full"></div>
+<span class="text-sm font-medium">BSP Reconciliation</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-secondary rounded-full"></div>
+<span class="text-sm font-medium">VAT Management</span>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 w-full">
+<div class="h-48 bg-surface-container-low rounded-xl border border-outline-variant/10 p-6">
+<div class="flex items-end gap-2 h-full">
+<div class="flex-1 bg-outline-variant/20 h-1/2 rounded-t-sm"></div>
+<div class="flex-1 bg-outline-variant/20 h-2/3 rounded-t-sm"></div>
+<div class="flex-1 bg-secondary h-full rounded-t-sm"></div>
+<div class="flex-1 bg-outline-variant/20 h-3/4 rounded-t-sm"></div>
+<div class="flex-1 bg-outline-variant/20 h-1/2 rounded-t-sm"></div>
+<div class="flex-1 bg-secondary h-5/6 rounded-t-sm"></div>
+<div class="flex-1 bg-outline-variant/20 h-2/3 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-neutral-50 dark:bg-neutral-950 w-full py-16 px-8 mt-16 border-t border-outline-variant/5">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="space-y-4">
+<div class="text-lg font-bold text-neutral-900 dark:text-neutral-50">Round Pixel</div>
+<p class="body-md text-neutral-600 dark:text-neutral-400">Precision Hospitality for the Enterprise.</p>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mb-6">Offices</h4>
+<ul class="space-y-4 text-neutral-500 dark:text-neutral-500"><li class="hover:text-teal-600 dark:hover:text-teal-400 hover:underline transition-all cursor-pointer">Cairo Office</li></ul>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mb-6">Legal</h4>
+<ul class="space-y-4 text-neutral-500 dark:text-neutral-500">
+<li class="hover:text-teal-600 dark:hover:text-teal-400 hover:underline transition-all cursor-pointer">Privacy Policy</li>
+<li class="hover:text-teal-600 dark:hover:text-teal-400 hover:underline transition-all cursor-pointer">Terms of Service</li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mb-6">Support</h4>
+<ul class="space-y-4 text-neutral-500 dark:text-neutral-500">
+<li class="hover:text-teal-600 dark:hover:text-teal-400 hover:underline transition-all cursor-pointer">Contact Support</li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-outline-variant/10 text-center">
+<p class="body-md text-neutral-600 dark:text-neutral-400">© 2024 Round Pixel. Precision Hospitality for the Enterprise.</p>
+</div>
+</footer>
+</body></html>

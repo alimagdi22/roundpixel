@@ -1,0 +1,38 @@
+<section class="py-5 bg-surface-container-lowest overflow-hidden">
+<div class="container py-5">
+  <div class="mb-5 text-center">
+    <span class="d-inline-block text-secondary bg-secondary-10 px-4 py-2 rounded-pill text-uppercase tracking-widest text-[10px] fw-bold mb-4">Client Success</span>
+    <h2 class="display-5 fw-bold text-primary tracking-tight">Trusted by Industry Leaders</h2>
+    <p class="text-on-surface-variant mt-4 mx-auto" style="max-width: 42rem;">We partner with the world's most ambitious travel brands to deliver exceptional digital experiences and robust enterprise infrastructure.</p>
+  </div>
+  
+  <div class="position-relative mb-5">
+    <div class="slider no-scrollbar d-flex overflow-x-auto" style="scroll-snap-type: x mandatory;" #sliderRef>
+      
+      <!-- Group 1 -->
+      <div class="slider-item flex-shrink-0 w-100 row gy-5 align-items-center opacity-75 grayscale hover-full-color transition" style="scroll-snap-align: center;">
+        <div class="col-6 col-md-4 d-flex justify-content-center" *ngFor="let img of images.slice(0,3)">
+          <img [src]="img" alt="Partner Logo" class="object-fit-contain" style="height: 3rem;" />
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="slider-item flex-shrink-0 w-100 row gy-5 align-items-center opacity-75 grayscale hover-full-color transition" style="scroll-snap-align: center;">
+        <div class="col-6 col-md-4 d-flex justify-content-center" *ngFor="let img of images.slice(3,6)">
+          <img [src]="img" alt="Partner Logo" class="object-fit-contain" style="height: 3rem;" />
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-center align-items-center gap-2">
+    <button *ngFor="let item of [0, 1]; let i = index" 
+            (click)="scrollTo(i)"
+            class="slider-bullet rounded-circle transition position-relative border border-transparent"
+            style="width: 12px; height: 12px; padding: 0;"
+            [ngClass]="i === currentIndex ? 'active' : ''">
+    </button>
+  </div>
+</div>
+</section>

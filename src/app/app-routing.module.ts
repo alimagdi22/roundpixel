@@ -1,0 +1,21 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+import { LandingComponent } from './features/landing/landing.component';
+import { AboutPageComponent } from './features/about-page/about-page.component';
+import { ProductsPageComponent } from './features/products-page/products-page.component';
+import { ServicesPageComponent } from './features/services-page/services-page.component';
+
+const routes: Routes = [
+  { path: '', component: LandingComponent },
+  { path: 'about', component: AboutPageComponent },
+  { path: 'products', component: ProductsPageComponent },
+  { path: 'services', component: ServicesPageComponent },
+  { path: '**', redirectTo: '' }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
