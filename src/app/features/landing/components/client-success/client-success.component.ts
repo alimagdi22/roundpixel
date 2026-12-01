@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,36 +8,112 @@ import { CommonModule } from '@angular/common';
   templateUrl: './client-success.component.html',
   styleUrls: ['./client-success.component.scss']
 })
-export class ClientSuccessComponent implements AfterViewInit {
+export class ClientSuccessComponent implements AfterViewInit, OnDestroy {
   @ViewChild('sliderRef') sliderRef!: ElementRef<HTMLElement>;
   
-  images = [
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBTf3HGgFT40QUL8567g4aOdrFRGN02NWPQKEOTDhhyyxVxlx-k7aQr86CWTOZ9mgQg0dztxKCjC3nH499-rkUlORzVx9kYv0oVkyXK00GdBuSZ4tcIpKcuCc1pD6b3010DuN9Azbutwk6b4atzyN5xY5aWRJfYdligkiW3xswPpe8jq1N8k4CmA5C_K6zIQw3lJEN3x1j6zE_w_eHfMLZPQJgcEb_C7vCwbsZS6FRUD7vCk_5NLfZqSEh3DCw1kTLjiNdzY3qDXcI',
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBSWGNM5RamGMyM9MI4RB_S2_YmigNsIzieX-sz89e-IGeIVT_2xxMQf-2bOuXmRpIuzAM-fDxNIq7byZC5Hhi2GqnVSNUSXRNvwOAl6GoEWkvRxVRe5uEwmGJNKRngC0NVbqQ6Nda_LhRZ2IJUvY-jNR8OIUQXV_8xMf3cSMgdi2AvpSHZNhnoStvzqEzuhvnO6ktugyAH7zIWYAhZOgHGvUukgvKt4Ksxe2MbGkV6UUvYdJrBioG8awo-TuIIUdxuztjJKnhSP_A',
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDYX2B8IpQkJsN4HOEclsj07gJmIfVHX2wlvVCR3-SJfRHIMXwWMgTlhWAUrDNCVNM8DIVqUy55Vsz8LHnndpeInsb-ZngSSWAovaYl0ZSc2OoiCiTIf5NBfUE_MxKA-zXW_yCVb11abbzyxSvr3S3RpShxwOZbyYV2RN2AOLfkIM3T19ciOCYhAMsoXqo9gNaIGrCtAolXXS28Pwg1mIc8kaPXlHWkBklObGMfOzV2hEzTz81EeyAkhxt9kK5BOvIuG80AaXSKOh0',
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuCU5G5KpkIB5TIIcuvNjGlqXXjVY3vkGGTCrSkIP6OhPHLQe9PycPJ8bwrkObHtrUg1wT5h1jV5lBXOuaTjV4Gx7BjrtL9aBA6OqXHaOmK6AYPaYlMZpIh2h3wKgFG64nw5aJJpz8AG-U2-px2Cu6p8_1AlfFZpHbktGu0D-J-mHbO2qdZQ3lwVCszy25g9RcHHmiEGEsmWEL-dXFMVz3V871EL2qzpqWnfPW0n0g2L98NISuPh4_NTHK5knUvtxJk5NKzOFLnKxcw',
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDe60Au-xGhixIB26GIrhQZfH7_p5INvVd_eJzkiHTW3pnMnsXcRpYzy_3u-2Ez6YPIwsD8E8opIB9njohevhs_180ciorn_J7wb8QE0at0saUl9LmlGuyIj40JMG4ET26TSH1GH-0FG8BsdHQRX4kdw6o8qPK92o3puxf5Ut70wFbtO0YhTac9cPR6iHFkg9mchZoEHKDYZ4Kk9Fs_ikb6ES86--a8691R666dNqEv1WnZB23l_TzHhxkyfXnyBqfQBQjFSZ4D--E',
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuC3NNzBRqP-l8Rj0YZF-8wmO3meWWWTOj4SVVfeaPTuFx1Ane2fsGv0dmnTb3dW7hh8_BoJRtOhN_kzr7ItSM7VCCJ5x5xxEu-ycPvGL6HHlHceiW-cKnbS-sfOArTomVdPTvZUMuD37Lu37LVJ3_0VhfmM_5TtlZkDCIYOjHUqqJv5D0C2k8DVpx7eBnLDuLQoHspaLvdFQv2vlzNJHhYU7AVDP4Yj1mIwefoL-sncXTpXCxv7J_fLzgO27OeqD58rc4LZuvifOSc'
+  /** Partner logos live in public/partners. Add or replace files freely: sizing is normalised at runtime. */
+  logos: { name: string; src: string }[] = [
+    { name: 'Amadeus', src: 'partners/amadeus.png' },
+    { name: 'Travelport', src: 'partners/travelport.png' },
+    { name: 'Turkish Airlines', src: 'partners/turkish-airlines.png' },
+    { name: 'Air Arabia', src: 'partners/air-arabia.png' },
+    { name: 'Skyscanner', src: 'partners/skyscanner.png' },
+    { name: 'Hotelbeds', src: 'partners/hotelbeds.png' },
+    { name: 'Jazeera Airways', src: 'partners/jazeera.png' },
+    { name: 'Air Cairo', src: 'partners/air-cairo.png' },
+    { name: 'Fly Cham', src: 'partners/fly-cham.png' },
+    { name: 'Wego', src: 'partners/wego.png' },
+    { name: 'WebBeds', src: 'partners/webbeds.png' },
+    { name: 'TBO.com', src: 'partners/tbo.png' },
+    { name: 'Verteil', src: 'partners/verteil.png' },
+    { name: 'Smyrooms', src: 'partners/smyrooms.png' },
+    { name: 'dcs plus', src: 'partners/dcs-plus.png' },
+    { name: 'Hepstar', src: 'partners/hepstar.png' },
+    { name: 'Mastercard Payment Gateway Services', src: 'partners/mastercard-gateway.png' },
+    { name: 'Amazon Payment Services', src: 'partners/amazon-payment-services.png' },
+    { name: 'PayFort', src: 'partners/payfort.png' },
+    { name: 'Checkout.com', src: 'partners/checkout.svg' },
+    { name: 'Tap Payments', src: 'partners/tap.svg' }
   ];
 
-  currentIndex = 0;
+  /** The list rendered twice in a row, so the strip can loop without a visible rewind. */
+  readonly loopedLogos = [...this.logos, ...this.logos];
+
+  /**
+   * Gives every logo the same visual weight whatever its file size or shape:
+   * each one is scaled to cover the same area, so wide wordmarks come out
+   * shorter and compact marks taller, all inside the same fixed cell.
+   */
+  normalizeLogo(event: Event) {
+    const img = event.target as HTMLImageElement;
+    if (!img.naturalWidth || !img.naturalHeight) {
+      return;
+    }
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const area = 5200; // px², the shared visual footprint
+    const maxWidth = 168;
+    const maxHeight = 56;
+    let width = Math.sqrt(area * ratio);
+    let height = width / ratio;
+    const fit = Math.min(1, maxWidth / width, maxHeight / height);
+    width *= fit;
+    height *= fit;
+    img.style.width = `${Math.round(width)}px`;
+    img.style.height = `${Math.round(height)}px`;
+  }
+
+
+  /** Pause between steps, in milliseconds. The strip moves one logo per step. */
+  readonly autoplayDelay = 2500;
+
+  private autoplayTimer: ReturnType<typeof setInterval> | null = null;
 
   ngAfterViewInit() {
-    this.sliderRef.nativeElement.addEventListener('scroll', this.updateIndex.bind(this));
+    this.startAutoplay();
   }
 
-  updateIndex() {
-    const el = this.sliderRef.nativeElement;
-    const scrollLeft = el.scrollLeft;
-    const width = el.clientWidth;
-    // Calculate current block of images (assuming 2 per slide on mobile, 4 on desktop)
-    this.currentIndex = Math.round(scrollLeft / width);
+  ngOnDestroy() {
+    this.stopAutoplay();
   }
 
-  scrollTo(index: number) {
+  /** Starts auto-advancing; skipped for visitors who ask for reduced motion. */
+  startAutoplay() {
+    this.stopAutoplay();
+    if (this.logos.length < 2 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    this.autoplayTimer = setInterval(() => {
+      if (!document.hidden) {
+        this.next();
+      }
+    }, this.autoplayDelay);
+  }
+
+  /** Pauses auto-advancing (while hovering, focusing or touching the slider). */
+  stopAutoplay() {
+    if (this.autoplayTimer !== null) {
+      clearInterval(this.autoplayTimer);
+      this.autoplayTimer = null;
+    }
+  }
+
+  /** Moves the strip forward by exactly one logo. */
+  private next() {
     const el = this.sliderRef.nativeElement;
-    const width = el.clientWidth;
-    el.scrollTo({ left: index * width, behavior: 'smooth' });
-    this.currentIndex = index;
+    const item = el.firstElementChild as HTMLElement | null;
+    if (!item || !item.offsetWidth) {
+      return;
+    }
+    const step = item.offsetWidth;
+    const loopWidth = step * this.logos.length; // width of one full copy of the list
+    let position = Math.round(el.scrollLeft / step);
+
+    // Once the first copy has scrolled past, jump back by one copy. Both copies
+    // are identical, so the jump is invisible and the strip never runs out.
+    if (position >= this.logos.length) {
+      position -= this.logos.length;
+      el.scrollTo({ left: el.scrollLeft - loopWidth, behavior: 'instant' });
+    }
+    el.scrollTo({ left: (position + 1) * step, behavior: 'smooth' });
   }
 }

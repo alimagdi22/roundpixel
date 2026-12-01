@@ -4,6 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TopNavComponent } from './shared/components/top-nav/top-nav.component';
+import { FooterComponent } from './shared/components/footer/footer.component';
 
 @NgModule({
   declarations: [
@@ -12,7 +13,8 @@ import { TopNavComponent } from './shared/components/top-nav/top-nav.component';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    TopNavComponent
+    TopNavComponent,
+    FooterComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

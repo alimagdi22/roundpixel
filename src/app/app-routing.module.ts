@@ -15,7 +15,15 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, {
+    // Lets links such as routerLink="/" fragment="solutions" scroll to a section.
+    anchorScrolling: 'enabled',
+    scrollPositionRestoration: 'enabled',
+    // Re-run the scroll when the same link is clicked again.
+    onSameUrlNavigation: 'reload',
+    // Leave room for the fixed top nav.
+    scrollOffset: [0, 88]
+  })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
